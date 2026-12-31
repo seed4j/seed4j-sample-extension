@@ -3,16 +3,17 @@
 ## Project Structure & Module Organization
 
 - Main code lives in `src/main/java/com/seed4j/extension`.
-- Feature modules follow hexagonal layers under `generator/**`: `application`, `domain`, and `infrastructure` (`primary`/`secondary`).
+- This is a library of Seed4J modules, loaded by seed4j-server or seed4j-cli as a module source (see README).
+- Each module is a flat package under `generator/**`: a package-private `*ModuleFactory` and a `*ModuleResource` annotated `@AutoService(Seed4JModuleResourceProvider.class)` (one per module).
+- Dependencies versions of the modules are declared by `shared/dependencies/.../Seed4jSampleExtensionDependenciesVersions`.
 - Shared cross-module utilities live in `shared/**`.
-- Generator templates and runtime resources are in `src/main/resources/generator/**` and `src/main/resources/config/**`.
+- Generator templates and versions files are in `src/main/resources/generator/**`.
 - Tests are split across `src/test/java` (JUnit/Cucumber glue), `src/test/features` (Gherkin), and `src/test/resources` (fixtures).
-- CI helper scripts are in `tests-ci/`; supporting docs are in `documentation/`.
+- Supporting docs are in `documentation/`.
 
 ## Build, Test, and Development Commands
 
-- `./mvnw`: run the app locally (`spring-boot:run` is the Maven default goal).
-- `./mvnw clean verify`: full build (unit + integration + cucumber tests, checkstyle, JaCoCo checks).
+- `./mvnw clean verify`: full build (unit + cucumber tests, checkstyle, JaCoCo checks). It needs Seed4J 3.0: until it is released, install seed4j `main` first.
 - `./mvnw test`: fast test pass (Surefire; excludes `*IT*` and `*CucumberTest*`).
 - `./mvnw failsafe:integration-test failsafe:verify`: run integration and Cucumber suites only.
 - `npm ci`: install Node-based tooling.
@@ -24,13 +25,13 @@
 - Follow `.editorconfig`: UTF-8, LF, final newline, 2-space indentation.
 - Java style is enforced by Checkstyle (`checkstyle.xml`): lower-case packages, `UpperCamelCase` types, `lowerCamelCase` methods/fields.
 - Use JUnit 5 (`org.junit.jupiter`); non-Jupiter `org.junit` imports are blocked.
-- Keep hexagonal boundaries strict: business rules in `domain`, orchestration in `application`, framework adapters in `infrastructure`.
+- Depend only on `seed4j-api` and the `toolkit` jar of seed4j-core-modules; no Spring.
 - Run Prettier for changed files (`.husky/pre-commit` executes `lint-staged`).
 
 ## Testing Guidelines
 
-- Frameworks: JUnit 5, AssertJ, Cucumber, Spring Boot Test.
-- Preferred test annotations: `@UnitTest`, `@ComponentTest`, `@IntegrationTest`.
+- Frameworks: JUnit 5, AssertJ, Cucumber, with the tools of `seed4j-test` (`assertThatModule`, the Cucumber steps of `com.seed4j.test.cucumber`).
+- Preferred test annotations: `@UnitTest`, `@ComponentTest`.
 - Naming: unit/component tests as `*Test`; integration tests as `*IT*`; Cucumber launcher as `*CucumberTest*`.
 - Coverage is strict: JaCoCo enforces 100% line and branch coverage at class level during `verify`.
 - Keep Gherkin scenarios in `src/test/features` and glue code in `src/test/java/.../cucumber`.

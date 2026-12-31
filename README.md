@@ -71,7 +71,6 @@ docker compose -f src/main/docker/sonar.yml up -d
 - [Package types](documentation/package-types.md)
 - [Assertions](documentation/assertions.md)
 - [Module creation](documentation/module-creation.md)
-- [Hexagonal architecture](documentation/hexagonal-architecture.md)
 - [sonar](documentation/sonar.md)
 
 <!-- seed4j-needle-documentation -->
