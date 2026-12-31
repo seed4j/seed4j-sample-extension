@@ -35,12 +35,6 @@
       <scope>test</scope>
     </dependency>
     <dependency>
-      <groupId>org.assertj</groupId>
-      <artifactId>assertj-core</artifactId>
-      <version>${assertj.version}</version>
-      <scope>test</scope>
-    </dependency>
-    <dependency>
       <groupId>org.mockito</groupId>
       <artifactId>mockito-junit-jupiter</artifactId>
       <version>${mockito.version}</version>
@@ -81,12 +75,6 @@
       <scope>test</scope>
     </dependency>
     <dependency>
-      <groupId>com.approvaltests</groupId>
-      <artifactId>approvaltests</artifactId>
-      <version>${approvaltests.version}</version>
-      <scope>test</scope>
-    </dependency>
-    <dependency>
       <groupId>com.seed4j</groupId>
       <artifactId>seed4j-core-modules</artifactId>
       <version>${seed4j.version}</version>
@@ -103,7 +91,6 @@
     <!-- Default value required by @{argLine} in surefire/failsafe, JaCoCo prepends its agent to it -->
     <argLine />
     <junit-jupiter.version>6.1.3</junit-jupiter.version>
-    <assertj.version>3.27.7</assertj.version>
     <mockito.version>5.25.0</mockito.version>
     <maven-enforcer-plugin.version>3.7.0</maven-enforcer-plugin.version>
     <compiler-plugin.version>3.16.0</compiler-plugin.version>
@@ -121,27 +108,9 @@
     <seed4j-api.version>3.0.0-SNAPSHOT</seed4j-api.version>
     <seed4j.version>2.4.1-SNAPSHOT</seed4j.version>
     <auto-service.version>1.1.1</auto-service.version>
-    <approvaltests.version>32.2.0</approvaltests.version>
   </properties>
 
   <build>
-    <resources>
-      <resource>
-        <directory>${basedir}/src/main/resources</directory>
-        <filtering>true</filtering>
-        <includes>
-          <include>config/*.properties</include>
-          <include>config/*.yml</include>
-        </includes>
-      </resource>
-      <resource>
-        <directory>${basedir}/src/main/resources</directory>
-        <excludes>
-          <exclude>config/*.properties</exclude>
-          <exclude>config/*.yml</exclude>
-        </excludes>
-      </resource>
-    </resources>
     <pluginManagement>
       <plugins>
         <plugin>
