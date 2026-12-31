@@ -1,7 +1,7 @@
 package com.seed4j.extension.shared.dependencies.domain;
 
-import com.seed4j.module.domain.nodejs.NodePackagesVersionSource;
-import com.seed4j.module.domain.nodejs.NodePackagesVersionSourceFactory;
+import com.seed4j.api.nodejs.NodePackagesVersionSource;
+import com.seed4j.api.nodejs.NodePackagesVersionSourceFactory;
 
 public enum Seed4jSampleExtensionNodePackagesVersionSource implements NodePackagesVersionSourceFactory {
   SEED4J_SAMPLE_EXTENSION("seed4j-sample-extension");

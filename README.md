@@ -28,11 +28,33 @@ npm install
 
 <!-- seed4j-needle-localEnvironment -->
 
-## Start up
+## Build
+
+This extension is a library of Seed4J modules: build and test it with
 
 ```bash
-./mvnw
+./mvnw clean verify
 ```
+
+It needs Seed4J 3.0. Until it is released, install it from the `main` branch of
+[seed4j](https://github.com/seed4j/seed4j) first (`./mvnw install -DskipTests` in its folder).
+
+## Use
+
+Install the extension (`./mvnw install`), then declare it as a module source of seed4j-server (or seed4j-cli), next to
+seed4j-core-modules:
+
+```yaml
+seed4j:
+  sources:
+    - coordinate: com.seed4j:seed4j-core-modules:<seed4j version>
+    - coordinate: com.seed4j.extension:seed4j-sample-extension:0.0.1-SNAPSHOT
+```
+
+Its modules (`banner-seed4j-v7`, `spring-boot-startup-report`, `prettier-plugin-properties`...) are then listed and
+applied like the modules of seed4j-core-modules.
+
+## Sonar
 
 ```bash
 docker compose -f src/main/docker/sonar.yml up -d
@@ -49,8 +71,6 @@ docker compose -f src/main/docker/sonar.yml up -d
 - [Package types](documentation/package-types.md)
 - [Assertions](documentation/assertions.md)
 - [Module creation](documentation/module-creation.md)
-- [Cucumber](documentation/cucumber.md)
-- [Hexagonal architecture](documentation/hexagonal-architecture.md)
 - [sonar](documentation/sonar.md)
 
 <!-- seed4j-needle-documentation -->
