@@ -1,7 +1,7 @@
 package com.seed4j.extension.shared.dependencies.infrastructure.secondary;
 
-import com.seed4j.module.domain.ProjectFiles;
-import com.seed4j.module.domain.javadependency.JavaDependenciesVersions;
+import com.seed4j.api.ProjectFiles;
+import com.seed4j.api.javadependency.JavaDependenciesVersions;
 import com.seed4j.module.infrastructure.secondary.javadependency.FileSystemMavenDependenciesReader;
 import com.seed4j.module.infrastructure.secondary.javadependency.JavaDependenciesReader;
 import org.springframework.core.Ordered;

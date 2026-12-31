@@ -1,11 +1,11 @@
 package com.seed4j.extension.server.springboot.banner.domain;
 
-import static com.seed4j.module.domain.Seed4JModulesFixture.*;
-import static com.seed4j.module.infrastructure.secondary.Seed4JModulesAssertions.*;
+import static com.seed4j.test.Seed4JModulesFixture.*;
+import static com.seed4j.test.Seed4JModulesAssertions.assertThatModule;
 
-import com.seed4j.UnitTest;
+import com.seed4j.api.Seed4JModule;
 import com.seed4j.extension.generator.server.springboot.banner.domain.BannerModuleFactory;
-import com.seed4j.module.domain.Seed4JModule;
+import com.seed4j.server.UnitTest;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 

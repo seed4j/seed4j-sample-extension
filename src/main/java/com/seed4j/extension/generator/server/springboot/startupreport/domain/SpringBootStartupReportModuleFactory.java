@@ -1,12 +1,12 @@
 package com.seed4j.extension.generator.server.springboot.startupreport.domain;
 
-import static com.seed4j.module.domain.Seed4JModule.javaDependency;
-import static com.seed4j.module.domain.Seed4JModule.moduleBuilder;
+import static com.seed4j.api.Seed4JModule.javaDependency;
+import static com.seed4j.api.Seed4JModule.moduleBuilder;
 
-import com.seed4j.module.domain.Seed4JModule;
-import com.seed4j.module.domain.javadependency.JavaDependency;
-import com.seed4j.module.domain.properties.Seed4JModuleProperties;
-import com.seed4j.shared.error.domain.Assert;
+import com.seed4j.api.Seed4JModule;
+import com.seed4j.api.error.Assert;
+import com.seed4j.api.javadependency.JavaDependency;
+import com.seed4j.api.properties.Seed4JModuleProperties;
 
 public class SpringBootStartupReportModuleFactory {
 

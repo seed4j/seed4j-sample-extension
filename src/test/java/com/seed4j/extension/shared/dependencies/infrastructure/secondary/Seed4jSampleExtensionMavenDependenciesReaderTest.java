@@ -4,11 +4,11 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.Mockito.when;
 
+import com.seed4j.api.ProjectFiles;
+import com.seed4j.api.javabuild.VersionSlug;
+import com.seed4j.api.javadependency.JavaDependencyVersion;
+import com.seed4j.api.javadependency.Version;
 import com.seed4j.extension.UnitTest;
-import com.seed4j.module.domain.ProjectFiles;
-import com.seed4j.module.domain.javabuild.VersionSlug;
-import com.seed4j.module.domain.javadependency.JavaDependencyVersion;
-import com.seed4j.module.domain.javadependency.Version;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;

@@ -1,12 +1,12 @@
 package com.seed4j.extension.generator.prettier.properties.primary;
 
 import static com.seed4j.extension.shared.slug.domain.Seed4jSampleExtensionModuleSlug.*;
-import static com.seed4j.shared.slug.domain.Seed4JCoreModuleSlug.PRETTIER;
+import static com.seed4j.modules.shared.slug.Seed4JCoreModuleSlug.PRETTIER;
 
+import com.seed4j.api.resource.Seed4JModuleOrganization;
+import com.seed4j.api.resource.Seed4JModulePropertiesDefinition;
+import com.seed4j.api.resource.Seed4JModuleResource;
 import com.seed4j.extension.generator.prettier.properties.application.PrettierPluginsApplicationService;
-import com.seed4j.module.domain.resource.Seed4JModuleOrganization;
-import com.seed4j.module.domain.resource.Seed4JModulePropertiesDefinition;
-import com.seed4j.module.domain.resource.Seed4JModuleResource;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 

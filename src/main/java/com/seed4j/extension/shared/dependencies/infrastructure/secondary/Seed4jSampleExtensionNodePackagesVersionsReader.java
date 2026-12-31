@@ -1,8 +1,8 @@
 package com.seed4j.extension.shared.dependencies.infrastructure.secondary;
 
+import com.seed4j.api.ProjectFiles;
+import com.seed4j.api.nodejs.NodePackagesVersions;
 import com.seed4j.extension.shared.dependencies.domain.Seed4jSampleExtensionNodePackagesVersionSource;
-import com.seed4j.module.domain.ProjectFiles;
-import com.seed4j.module.domain.nodejs.NodePackagesVersions;
 import com.seed4j.module.infrastructure.secondary.nodejs.FileSystemNodePackagesVersionReader;
 import com.seed4j.module.infrastructure.secondary.nodejs.NodePackagesVersionsReader;
 import java.util.List;

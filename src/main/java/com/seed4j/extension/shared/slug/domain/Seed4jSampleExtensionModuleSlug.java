@@ -1,10 +1,8 @@
 package com.seed4j.extension.shared.slug.domain;
 
-import static com.seed4j.module.domain.resource.Seed4JModuleRank.*;
-
+import com.seed4j.api.resource.Seed4JModuleRank;
+import com.seed4j.api.resource.Seed4JModuleSlugFactory;
 import com.seed4j.extension.shared.generation.domain.ExcludeFromGeneratedCodeCoverage;
-import com.seed4j.module.domain.resource.Seed4JModuleRank;
-import com.seed4j.module.domain.resource.Seed4JModuleSlugFactory;
 import java.util.Map;
 import java.util.Optional;
 import java.util.function.Function;

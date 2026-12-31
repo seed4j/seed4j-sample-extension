@@ -5,10 +5,10 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.Mockito.when;
 
+import com.seed4j.api.ProjectFiles;
+import com.seed4j.api.nodejs.NodePackageName;
+import com.seed4j.api.nodejs.NodePackageVersion;
 import com.seed4j.extension.UnitTest;
-import com.seed4j.module.domain.ProjectFiles;
-import com.seed4j.module.domain.nodejs.NodePackageName;
-import com.seed4j.module.domain.nodejs.NodePackageVersion;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;

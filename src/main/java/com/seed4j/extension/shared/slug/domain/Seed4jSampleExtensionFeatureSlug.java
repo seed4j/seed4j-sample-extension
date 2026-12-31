@@ -1,7 +1,7 @@
 package com.seed4j.extension.shared.slug.domain;
 
+import com.seed4j.api.resource.Seed4JFeatureSlugFactory;
 import com.seed4j.extension.shared.generation.domain.ExcludeFromGeneratedCodeCoverage;
-import com.seed4j.module.domain.resource.Seed4JFeatureSlugFactory;
 
 @ExcludeFromGeneratedCodeCoverage
 public enum Seed4jSampleExtensionFeatureSlug implements Seed4JFeatureSlugFactory {

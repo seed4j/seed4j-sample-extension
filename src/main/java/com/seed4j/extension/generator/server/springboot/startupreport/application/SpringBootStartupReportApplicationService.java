@@ -1,8 +1,8 @@
 package com.seed4j.extension.generator.server.springboot.startupreport.application;
 
+import com.seed4j.api.Seed4JModule;
+import com.seed4j.api.properties.Seed4JModuleProperties;
 import com.seed4j.extension.generator.server.springboot.startupreport.domain.SpringBootStartupReportModuleFactory;
-import com.seed4j.module.domain.Seed4JModule;
-import com.seed4j.module.domain.properties.Seed4JModuleProperties;
 import org.springframework.stereotype.Service;
 
 @Service

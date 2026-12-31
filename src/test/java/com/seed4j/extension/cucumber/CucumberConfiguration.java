@@ -1,7 +1,7 @@
 package com.seed4j.extension.cucumber;
 
-import com.seed4j.cucumber.rest.CucumberRestTestContext;
 import com.seed4j.extension.Seed4JSampleExtensionApp;
+import com.seed4j.server.cucumber.rest.CucumberRestTestContext;
 import io.cucumber.java.Before;
 import io.cucumber.spring.CucumberContextConfiguration;
 import java.nio.charset.StandardCharsets;

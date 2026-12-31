@@ -53,7 +53,7 @@
     </dependency>
     <dependency>
       <groupId>com.seed4j</groupId>
-      <artifactId>seed4j</artifactId>
+      <artifactId>seed4j-server</artifactId>
       <version>${seed4j.version}</version>
     </dependency>
     <dependency>
@@ -93,7 +93,7 @@
     </dependency>
     <dependency>
       <groupId>com.seed4j</groupId>
-      <artifactId>seed4j</artifactId>
+      <artifactId>seed4j-server</artifactId>
       <version>${seed4j.version}</version>
       <type>test-jar</type>
       <classifier>tests</classifier>

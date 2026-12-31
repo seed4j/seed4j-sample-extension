@@ -1,10 +1,10 @@
 package com.seed4j.extension.generator.prettier.properties.domain;
 
+import static com.seed4j.api.Seed4JModule.*;
 import static com.seed4j.extension.shared.dependencies.domain.Seed4jSampleExtensionNodePackagesVersionSource.SEED4J_SAMPLE_EXTENSION;
-import static com.seed4j.module.domain.Seed4JModule.*;
 
-import com.seed4j.module.domain.Seed4JModule;
-import com.seed4j.module.domain.properties.Seed4JModuleProperties;
+import com.seed4j.api.Seed4JModule;
+import com.seed4j.api.properties.Seed4JModuleProperties;
 
 public class PrettierPluginsModuleFactory {
 

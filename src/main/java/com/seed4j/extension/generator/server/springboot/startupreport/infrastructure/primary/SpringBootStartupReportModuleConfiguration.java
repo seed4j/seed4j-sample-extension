@@ -1,11 +1,11 @@
 package com.seed4j.extension.generator.server.springboot.startupreport.infrastructure.primary;
 
 import static com.seed4j.extension.shared.slug.domain.Seed4jSampleExtensionModuleSlug.*;
-import static com.seed4j.shared.slug.domain.Seed4JCoreModuleSlug.*;
+import static com.seed4j.modules.shared.slug.Seed4JCoreModuleSlug.*;
 
+import com.seed4j.api.resource.Seed4JModuleOrganization;
+import com.seed4j.api.resource.Seed4JModuleResource;
 import com.seed4j.extension.generator.server.springboot.startupreport.application.SpringBootStartupReportApplicationService;
-import com.seed4j.module.domain.resource.Seed4JModuleOrganization;
-import com.seed4j.module.domain.resource.Seed4JModuleResource;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 

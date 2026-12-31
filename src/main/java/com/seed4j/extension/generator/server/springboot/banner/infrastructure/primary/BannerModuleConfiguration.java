@@ -3,9 +3,10 @@ package com.seed4j.extension.generator.server.springboot.banner.infrastructure.p
 import static com.seed4j.extension.shared.slug.domain.Seed4jSampleExtensionFeatureSlug.*;
 import static com.seed4j.extension.shared.slug.domain.Seed4jSampleExtensionModuleSlug.*;
 
+import com.seed4j.api.resource.Seed4JModuleOrganization;
+import com.seed4j.api.resource.Seed4JModuleResource;
 import com.seed4j.extension.generator.server.springboot.banner.application.BannerApplicationService;
-import com.seed4j.module.domain.resource.Seed4JModuleOrganization;
-import com.seed4j.module.domain.resource.Seed4JModuleResource;
+import com.seed4j.modules.shared.slug.Seed4JCoreModuleSlug;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
@@ -76,7 +77,7 @@ class BannerModuleConfiguration {
   private Seed4JModuleOrganization organization() {
     return Seed4JModuleOrganization.builder()
       .feature(BANNER)
-      .addDependency(com.seed4j.shared.slug.domain.Seed4JCoreModuleSlug.SPRING_BOOT)
+      .addDependency(Seed4JCoreModuleSlug.SPRING_BOOT)
       .build();
   }
 }

@@ -1,8 +1,8 @@
 package com.seed4j.extension.generator.prettier.properties.application;
 
+import com.seed4j.api.Seed4JModule;
+import com.seed4j.api.properties.Seed4JModuleProperties;
 import com.seed4j.extension.generator.prettier.properties.domain.PrettierPluginsModuleFactory;
-import com.seed4j.module.domain.Seed4JModule;
-import com.seed4j.module.domain.properties.Seed4JModuleProperties;
 import org.springframework.stereotype.Service;
 
 @Service
