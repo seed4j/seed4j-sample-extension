@@ -13,10 +13,10 @@ You can start by the element you prefer but to create a `Seed4JModuleResource` y
 
 In fact, you don't just need to create one `Seed4JModule`, you'll need a factory able to create them since each instance depends on the properties chosen by the users.
 
-So, as this is the business of Seed4J you probably want to create a `com.seed4j.extension.my_module.domain` package. And you can start with a simple test:
+So you probably want to create a `com.seed4j.extension.my_module` package, that will hold the factory and the resource of your module. And you can start with a simple test:
 
 ```java
-import static com.seed4j.test.Seed4JModulesAssertions.*;
+import static com.seed4j.test.Seed4JModulesAssertions.assertThatModule;
 
 import com.seed4j.api.Seed4JModule;
 import com.seed4j.api.properties.Seed4JModuleProperties;
@@ -52,13 +52,19 @@ A few things to note here:
 So, now that we have a first test we can do a simple implementation:
 
 ```java
-import static com.seed4j.api.Seed4JModule.*;
+import static com.seed4j.api.Seed4JModule.from;
+import static com.seed4j.api.Seed4JModule.moduleBuilder;
+import static com.seed4j.api.Seed4JModule.toSrcMainJava;
 
-public class MyModuleFactory {
+import com.seed4j.api.Seed4JModule;
+import com.seed4j.api.file.Seed4JSource;
+import com.seed4j.api.properties.Seed4JModuleProperties;
+
+class MyModuleFactory {
 
   private static final Seed4JSource SOURCE = from("my-module");
 
-  public Seed4JModule buildModule(Seed4JModuleProperties properties) {
+  Seed4JModule buildModule(Seed4JModuleProperties properties) {
     // @formatter:off
     return moduleBuilder(properties)
       .files()
@@ -110,7 +116,7 @@ To be used by Seed4J, the `Seed4JModuleResource` is returned by a `Seed4JModuleR
 Java `ServiceLoader`: let's create it in the `com.seed4j.extension.my_module` package, next to the factory:
 
 ```java
-import static com.seed4j.extension.shared.slug.domain.MyAppModuleSlug.*;
+import static com.seed4j.extension.shared.slug.domain.Seed4jSampleExtensionModuleSlug.MY_MODULE;
 
 import com.google.auto.service.AutoService;
 import com.seed4j.api.resource.Seed4JModulePropertiesDefinition;
@@ -138,36 +144,13 @@ In fact, you don't really have choices here, the `Seed4JModuleResource.builder()
 
 The provider must be a public class with a public constructor without arguments: `@AutoService` declares it in `META-INF/services` at compile time.
 
-You'll need to create the MyAppModuleSlug.MY_MODULE enum, which was mentioned earlier. It already exists in the `com.seed4j.extension.shared.slug.domain` package:
+You'll need to add the `MY_MODULE` constant mentioned earlier to the `Seed4jSampleExtensionModuleSlug` enum, which already exists in the `com.seed4j.extension.shared.slug.domain` package:
 
 ```java
-import com.seed4j.api.resource.Seed4JModuleSlugFactory;
-import java.util.Map;
-import java.util.Optional;
-import java.util.function.Function;
-import java.util.stream.Collectors;
-import java.util.stream.Stream;
+public enum Seed4jSampleExtensionModuleSlug implements Seed4JModuleSlugFactory {
+  MY_MODULE("my-module", Seed4JModuleRank.RANK_D),
 
-public enum MyAppModuleSlug implements Seed4JModuleSlugFactory {
-  MY_MODULE("my-module");
-
-  private static final Map<String, MyAppModuleSlug> moduleSlugMap = Stream.of(values()).collect(
-    Collectors.toMap(MyAppModuleSlug::get, Function.identity())
-  );
-  private final String slug;
-
-  MyAppModuleSlug(String slug) {
-    this.slug = slug;
-  }
-
-  @Override
-  public String get() {
-    return slug;
-  }
-
-  public static Optional<MyAppModuleSlug> fromString(String slug) {
-    return Optional.ofNullable(moduleSlugMap.get(slug));
-  }
+  // ...
 }
 ```
 
@@ -192,7 +175,8 @@ you add or want to override. The same files are used by your tests (`assertThatM
 
 seed4j-core-modules publishes a `toolkit` jar with helpers you can reuse in your modules: the slugs of its modules and
 features (to depend on them in your organization), and generic shortcuts (Spring Boot and Micronaut properties and
-loggers, ESLint, TypeScript and Vitest configuration, datasource, authentication, beers sample domain):
+loggers, ESLint, TypeScript and Vitest configuration, README documentation links and lint-staged pre-commit actions,
+datasource, authentication, beers sample domain):
 
 ```xml
 <dependency>
