@@ -1,5 +1,0 @@
-logging:
-  level:
-    com:
-      seed4j:
-        extension: DEBUG

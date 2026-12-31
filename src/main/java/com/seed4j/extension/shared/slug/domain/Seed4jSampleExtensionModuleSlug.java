@@ -1,5 +1,7 @@
 package com.seed4j.extension.shared.slug.domain;
 
+import static com.seed4j.api.resource.Seed4JModuleRank.RANK_D;
+
 import com.seed4j.api.resource.Seed4JModuleRank;
 import com.seed4j.api.resource.Seed4JModuleSlugFactory;
 import com.seed4j.extension.shared.generation.domain.ExcludeFromGeneratedCodeCoverage;

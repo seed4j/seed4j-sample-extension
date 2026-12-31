@@ -13,10 +13,7 @@ import org.junit.platform.suite.api.Suite;
 @IncludeEngines("cucumber")
 @SuppressWarnings("java:S2187")
 @SelectDirectories("src/test/features")
-@ConfigurationParameter(
-  key = GLUE_PROPERTY_NAME,
-  value = "com.seed4j.extension, com.seed4j.test.cucumber"
-)
+@ConfigurationParameter(key = GLUE_PROPERTY_NAME, value = "com.seed4j.extension, com.seed4j.test.cucumber")
 @ConfigurationParameter(
   key = PLUGIN_PROPERTY_NAME,
   value = "pretty, json:target/cucumber/cucumber.json, html:target/cucumber/cucumber.htm, junit:target/cucumber/TEST-cucumber.xml"

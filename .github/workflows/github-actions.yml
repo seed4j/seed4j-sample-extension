@@ -27,6 +27,16 @@ jobs:
           key: ${{ runner.os }}-maven-${{ hashFiles('**/pom.xml') }}
           restore-keys: |
             ${{ runner.os }}-maven-
+      - name: 'Setup: checkout seed4j'
+        uses: actions/checkout@v4
+        with:
+          repository: seed4j/seed4j
+          path: seed4j
+      - name: 'Init: install seed4j snapshot'
+        working-directory: seed4j
+        run: |
+          ./mvnw -B -ntp install -pl seed4j-core-modules,seed4j-test -am -DskipTests -Djacoco.skip -Djapicmp.skip -Dcheckstyle.skip
+          cd .. && rm -rf seed4j
       - name: 'Init: install Node.js packages'
         run: npm ci
       - name: 'Prettier: check'
@@ -56,19 +66,3 @@ jobs:
             -Dsonar.projectKey=seed4j_seed4j-sample-extension \
             -Dsonar.organization=seed4j \
             -Dsonar.token=$SONAR_TOKEN
-      - name: 'Test: generate sample app'
-        run: |
-          ./tests-ci/start.sh
-          ./tests-ci/generate.sh fullapp maven yaml
-          ./tests-ci/stop.sh
-      - name: 'Test: verify generated sample app'
-        working-directory: /tmp/seed4j/fullapp/
-        run: |
-          if [ -f 'mvnw' ]; then
-            ./mvnw clean verify
-          elif [ -f 'gradlew' ]; then
-            ./gradlew clean build --no-daemon --info
-          else
-            npm install
-            npm test
-          fi

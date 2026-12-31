@@ -18,20 +18,6 @@
         <groupId>org.junit</groupId>
         <artifactId>junit-bom</artifactId>
         <version>${junit-jupiter.version}</version>
-        <scope>import</scope>
-        <type>pom</type>
-      </dependency>
-      <dependency>
-        <groupId>io.cucumber</groupId>
-        <artifactId>cucumber-bom</artifactId>
-        <version>${cucumber.version}</version>
-        <scope>import</scope>
-        <type>pom</type>
-      </dependency>
-      <dependency>
-        <groupId>org.springframework.boot</groupId>
-        <artifactId>spring-boot-dependencies</artifactId>
-        <version>${spring-boot.version}</version>
         <type>pom</type>
         <scope>import</scope>
       </dependency>
@@ -39,65 +25,54 @@
   </dependencyManagement>
   <dependencies>
     <dependency>
-      <groupId>org.springframework.boot</groupId>
-      <artifactId>spring-boot-starter</artifactId>
+      <groupId>org.junit.jupiter</groupId>
+      <artifactId>junit-jupiter-engine</artifactId>
+      <scope>test</scope>
     </dependency>
     <dependency>
-      <groupId>org.springframework.boot</groupId>
-      <artifactId>spring-boot-configuration-processor</artifactId>
-      <optional>true</optional>
+      <groupId>org.junit.jupiter</groupId>
+      <artifactId>junit-jupiter-params</artifactId>
+      <scope>test</scope>
     </dependency>
     <dependency>
-      <groupId>org.apache.commons</groupId>
-      <artifactId>commons-lang3</artifactId>
+      <groupId>org.assertj</groupId>
+      <artifactId>assertj-core</artifactId>
+      <version>${assertj.version}</version>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.mockito</groupId>
+      <artifactId>mockito-junit-jupiter</artifactId>
+      <version>${mockito.version}</version>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.jspecify</groupId>
+      <artifactId>jspecify</artifactId>
+      <version>${jspecify.version}</version>
+    </dependency>
+    <dependency>
+      <groupId>com.uber.nullaway</groupId>
+      <artifactId>nullaway-annotations</artifactId>
+      <version>${nullaway.version}</version>
     </dependency>
     <dependency>
       <groupId>com.seed4j</groupId>
-      <artifactId>seed4j-server</artifactId>
-      <version>${seed4j.version}</version>
+      <artifactId>seed4j-api</artifactId>
+      <version>${seed4j-api.version}</version>
+      <scope>provided</scope>
     </dependency>
     <dependency>
-      <groupId>org.springframework.boot</groupId>
-      <artifactId>spring-boot-starter-test</artifactId>
-      <scope>test</scope>
-    </dependency>
-    <dependency>
-      <groupId>org.springframework.boot</groupId>
-      <artifactId>spring-boot-resttestclient</artifactId>
-      <scope>test</scope>
-    </dependency>
-    <dependency>
-      <groupId>org.springframework.boot</groupId>
-      <artifactId>spring-boot-restclient</artifactId>
-      <scope>test</scope>
-    </dependency>
-    <dependency>
-      <groupId>io.cucumber</groupId>
-      <artifactId>cucumber-junit-platform-engine</artifactId>
-      <scope>test</scope>
-    </dependency>
-    <dependency>
-      <groupId>io.cucumber</groupId>
-      <artifactId>cucumber-java</artifactId>
-      <scope>test</scope>
-    </dependency>
-    <dependency>
-      <groupId>io.cucumber</groupId>
-      <artifactId>cucumber-spring</artifactId>
-      <scope>test</scope>
-    </dependency>
-    <dependency>
-      <groupId>org.junit.platform</groupId>
-      <artifactId>junit-platform-suite</artifactId>
-      <scope>test</scope>
+      <groupId>com.google.auto.service</groupId>
+      <artifactId>auto-service-annotations</artifactId>
+      <version>${auto-service.version}</version>
+      <scope>provided</scope>
     </dependency>
     <dependency>
       <groupId>com.seed4j</groupId>
-      <artifactId>seed4j-server</artifactId>
+      <artifactId>seed4j-core-modules</artifactId>
       <version>${seed4j.version}</version>
-      <type>test-jar</type>
-      <classifier>tests</classifier>
-      <scope>test</scope>
+      <classifier>toolkit</classifier>
     </dependency>
     <dependency>
       <groupId>com.seed4j</groupId>
@@ -111,6 +86,12 @@
       <version>${approvaltests.version}</version>
       <scope>test</scope>
     </dependency>
+    <dependency>
+      <groupId>com.seed4j</groupId>
+      <artifactId>seed4j-core-modules</artifactId>
+      <version>${seed4j.version}</version>
+      <scope>test</scope>
+    </dependency>
   </dependencies>
 
   <properties>
@@ -119,23 +100,28 @@
     <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
 
     <maven.version>3.6.3</maven.version>
-    <junit-jupiter.version>5.10.2</junit-jupiter.version>
-    <assertj.version>3.25.3</assertj.version>
-    <mockito.version>5.12.0</mockito.version>
-    <maven-enforcer-plugin.version>3.6.1</maven-enforcer-plugin.version>
-    <compiler-plugin.version>3.14.0</compiler-plugin.version>
-    <surefire-plugin.version>3.5.3</surefire-plugin.version>
-    <failsafe-plugin.version>3.5.3</failsafe-plugin.version>
-    <spring-boot.version>4.0.1</spring-boot.version>
-    <junit-jupiter.version>5.13.3</junit-jupiter.version>
-    <cucumber.version>7.28.1</cucumber.version>
-    <seed4j.version>2.4.0</seed4j.version>
+    <!-- Default value required by @{argLine} in surefire/failsafe, JaCoCo prepends its agent to it -->
+    <argLine />
+    <junit-jupiter.version>6.1.3</junit-jupiter.version>
+    <assertj.version>3.27.7</assertj.version>
+    <mockito.version>5.25.0</mockito.version>
+    <maven-enforcer-plugin.version>3.7.0</maven-enforcer-plugin.version>
+    <compiler-plugin.version>3.16.0</compiler-plugin.version>
+    <maven-dependency-plugin.version>3.11.0</maven-dependency-plugin.version>
+    <surefire-plugin.version>3.6.1</surefire-plugin.version>
+    <failsafe-plugin.version>3.7.0</failsafe-plugin.version>
+    <modernizer-maven-plugin.version>3.5.0</modernizer-maven-plugin.version>
+    <jspecify.version>1.0.1</jspecify.version>
+    <nullaway.version>0.14.4</nullaway.version>
     <maven-checkstyle-plugin.version>3.6.0</maven-checkstyle-plugin.version>
-    <checkstyle.version>13.3.0</checkstyle.version>
-    <jacoco.version>0.8.13</jacoco.version>
-    <properties-maven-plugin.version>1.2.1</properties-maven-plugin.version>
-    <sonar-maven-plugin.version>5.1.0.4751</sonar-maven-plugin.version>
-    <approvaltests.version>25.0.23</approvaltests.version>
+    <checkstyle.version>14.5.0</checkstyle.version>
+    <jacoco.version>0.8.16</jacoco.version>
+    <properties-maven-plugin.version>1.5.0</properties-maven-plugin.version>
+    <sonar-maven-plugin.version>5.9.0.7382</sonar-maven-plugin.version>
+    <seed4j-api.version>3.0.0-SNAPSHOT</seed4j-api.version>
+    <seed4j.version>2.4.1-SNAPSHOT</seed4j.version>
+    <auto-service.version>1.1.1</auto-service.version>
+    <approvaltests.version>32.2.0</approvaltests.version>
   </properties>
 
   <build>
@@ -195,18 +181,21 @@
           </configuration>
         </plugin>
         <plugin>
-          <groupId>org.springframework.boot</groupId>
-          <artifactId>spring-boot-maven-plugin</artifactId>
-          <version>${spring-boot.version}</version>
+          <groupId>org.gaul</groupId>
+          <artifactId>modernizer-maven-plugin</artifactId>
+          <version>${modernizer-maven-plugin.version}</version>
           <executions>
             <execution>
+              <id>modernizer</id>
+              <phase>verify</phase>
               <goals>
-                <goal>repackage</goal>
+                <goal>modernizer</goal>
               </goals>
             </execution>
           </executions>
           <configuration>
-            <mainClass>com.seed4j.extension.Seed4JSampleExtensionApp</mainClass>
+            <javaVersion>${java.version}</javaVersion>
+            <failOnViolations>true</failOnViolations>
           </configuration>
         </plugin>
         <plugin>
@@ -276,19 +265,25 @@
               </goals>
               <configuration>
                 <dataFile>target/jacoco/allTest.exec</dataFile>
+                <includes>
+                  <include>com/seed4j/extension/**</include>
+                </includes>
+                <excludes>
+                  <exclude>com/seed4j/extension/**/*_.class</exclude>
+                </excludes>
                 <rules>
                   <rule>
                     <element>CLASS</element>
                     <limits>
                       <limit>
-                        <counter>LINE</counter>
-                        <value>COVEREDRATIO</value>
-                        <minimum>1.00</minimum>
+                        <counter>BRANCH</counter>
+                        <value>MISSEDCOUNT</value>
+                        <maximum>0</maximum>
                       </limit>
                       <limit>
-                        <counter>BRANCH</counter>
-                        <value>COVEREDRATIO</value>
-                        <minimum>1.00</minimum>
+                        <counter>LINE</counter>
+                        <value>MISSEDCOUNT</value>
+                        <maximum>0</maximum>
                       </limit>
                     </limits>
                   </rule>
@@ -328,16 +323,35 @@
         <artifactId>maven-compiler-plugin</artifactId>
         <version>${compiler-plugin.version}</version>
         <configuration>
-          <source>${java.version}</source>
-          <target>${java.version}</target>
+          <release>${java.version}</release>
           <parameters>true</parameters>
+          <annotationProcessorPaths>
+            <path>
+              <groupId>com.google.auto.service</groupId>
+              <artifactId>auto-service</artifactId>
+              <version>${auto-service.version}</version>
+            </path>
+          </annotationProcessorPaths>
         </configuration>
+      </plugin>
+      <plugin>
+        <artifactId>maven-dependency-plugin</artifactId>
+        <version>${maven-dependency-plugin.version}</version>
+        <executions>
+          <execution>
+            <id>generate-dependencies-properties</id>
+            <goals>
+              <goal>properties</goal>
+            </goals>
+          </execution>
+        </executions>
       </plugin>
       <plugin>
         <artifactId>maven-surefire-plugin</artifactId>
         <version>${surefire-plugin.version}</version>
         <configuration>
           <runOrder>alphabetical</runOrder>
+          <argLine>@{argLine} -javaagent:${org.mockito:mockito-core:jar}</argLine>
           <excludes>
             <exclude>**/*IT*</exclude>
             <exclude>**/*CucumberTest*</exclude>
@@ -364,6 +378,7 @@
         <configuration>
           <classesDirectory>${project.build.outputDirectory}</classesDirectory>
           <runOrder>alphabetical</runOrder>
+          <argLine>@{argLine} -javaagent:${org.mockito:mockito-core:jar}</argLine>
           <includes>
             <include>**/*IT*</include>
             <include>**/*CucumberTest*</include>
@@ -374,8 +389,8 @@
         <artifactId>maven-enforcer-plugin</artifactId>
       </plugin>
       <plugin>
-        <groupId>org.springframework.boot</groupId>
-        <artifactId>spring-boot-maven-plugin</artifactId>
+        <groupId>org.gaul</groupId>
+        <artifactId>modernizer-maven-plugin</artifactId>
       </plugin>
       <plugin>
         <artifactId>maven-checkstyle-plugin</artifactId>
@@ -418,6 +433,5 @@
         <artifactId>properties-maven-plugin</artifactId>
       </plugin>
     </plugins>
-    <defaultGoal>spring-boot:run</defaultGoal>
   </build>
 </project>
